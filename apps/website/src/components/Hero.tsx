@@ -1,7 +1,6 @@
 "use client";
 
 import { IconPointFilled } from '@tabler/icons-react'
-import Image from 'next/image'
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -125,85 +124,144 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Real Veloura demo storefront preview — desktop only */}
-        <div className="relative hidden h-[520px] md:block">
-          <motion.div
-            initial={{ opacity: 0, y: 28, rotate: 1.5 }}
-            animate={{ opacity: 1, y: [0, -5, 0], rotate: 1.5 }}
-            transition={{
-              opacity: { duration: DURATION_LONG, ease: EASE, delay: 0.35 },
-              y: { duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.8 },
-            }}
-            className="absolute right-0 top-0 w-[390px] overflow-hidden rounded-2xl border border-white/20 bg-white shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)]"
+        {/* Visual: real dashboard mockup + floating WhatsApp order — desktop only */}
+        <div className="hidden md:block relative h-full md:h-[520px]">
+          {/* Decorative blob background — rotates forever, recolors with the accent */}
+          <motion.svg
+            viewBox="0 0 200 200"
+            xmlns="http://www.w3.org/2000/svg"
+            className="absolute -top-30 -right-34 w-[550px] md:w-[750px] opacity-[0.15] pointer-events-none"
+            aria-hidden
+            animate={{ rotate: 360 }}
+            transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
           >
-            <div className="flex items-center justify-between border-b border-sand-300 bg-paper-dim px-4 py-2.5">
-              <span className="font-display text-xs font-semibold text-ink">Veloura &amp; Co · Live demo</span>
-              <span className="rounded-full bg-sky-50 px-2 py-1 text-[10px] font-semibold text-sky-700">Verified seller</span>
-            </div>
-            <Image
-              src="/feature/veloura-store.webp"
-              alt="Veloura & Co live storefront with skincare products and collections"
-              width={640}
-              height={900}
-              priority
-              className="h-[390px] w-full object-cover object-top"
+            <motion.path
+              animate={{ fill: accent }}
+              transition={COLOR_TRANSITION}
+              d="M39.8,-68.9C53.2,-61.1,67.1,-53.9,76.4,-42.5C85.7,-31.2,90.4,-15.6,87.8,-1.5C85.1,12.5,75.1,25,66.6,37.9C58.2,50.7,51.3,63.8,40.5,73.4C29.6,82.9,14.8,88.8,0.3,88.3C-14.3,87.9,-28.6,81.1,-40,71.9C-51.3,62.6,-59.7,51,-65.5,38.6C-71.2,26.2,-74.3,13.1,-75.4,-0.6C-76.4,-14.3,-75.4,-28.7,-69.7,-41C-63.9,-53.4,-53.4,-63.8,-41,-72.3C-28.6,-80.7,-14.3,-87.3,-0.6,-86.3C13.1,-85.3,26.3,-76.8,39.8,-68.9Z"
+              transform="translate(100 100)"
             />
-            <div className="flex items-center justify-between gap-3 p-3.5 text-ink">
-              <div>
-                <p className="text-xs font-semibold">A storefront with its own identity</p>
-                <p className="mt-0.5 text-[10px] text-ink-soft">Products · Categories · Brand story</p>
+          </motion.svg>
+
+          {/* Dashboard mockup — lands a beat after the copy, then breathes gently */}
+          <motion.div
+            initial={{ opacity: 0, y: 40, rotate: 2.5 }}
+            animate={{
+              opacity: 1,
+              y: [0, -6, 0],
+              rotate: 2.5,
+            }}
+            transition={{
+              opacity: { duration: DURATION_LONG, ease: EASE, delay: 0.5 },
+              y: {
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 1.1,
+              },
+            }}
+            className="absolute right-0 top-0 w-[300px] overflow-hidden rounded-2xl bg-paper shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)] md:w-[420px]"
+          >
+            <div className="flex items-center gap-1.5 border-b border-sand-300 bg-paper-dim px-3.5 py-2.5">
+              <span className="h-2 w-2 rounded-full bg-sand-400" />
+              <span className="h-2 w-2 rounded-full bg-sand-400" />
+              <span className="h-2 w-2 rounded-full bg-sand-400" />
+            </div>
+
+            <div className="p-4.5 text-ink">
+              <p className="mb-1.5 text-[10.5px] font-semibold uppercase tracking-wide text-ink-soft">
+                Brand accent color
+              </p>
+              <div className="mb-4.5 flex gap-2">
+                {SWATCHES.map((s, i) => (
+                  <button
+                    key={s.name}
+                    aria-label={`Use ${s.name} as brand accent`}
+                    onClick={() => setActiveSwatch(i)}
+                    className="h-6.5 w-6.5 rounded-md transition"
+                    style={{
+                      background: s.hex,
+                      boxShadow:
+                        i === activeSwatch
+                          ? "0 0 0 2px var(--color-paper), 0 0 0 3.5px var(--color-indigo-900)"
+                          : "none",
+                    }}
+                  />
+                ))}
               </div>
-              <span className="rounded-lg bg-palm-600 px-3 py-2 text-[10px] font-semibold text-white">Explore</span>
+
+              <p className="mb-1.5 text-[10.5px] font-semibold uppercase tracking-wide text-ink-soft">
+                Products
+              </p>
+              {PRODUCTS.map((p) => (
+                <div
+                  key={p.name}
+                  className="mb-2 flex items-center gap-3 rounded-lg bg-paper-dim/60 p-2.5"
+                >
+                  <div className="h-10.5 w-10.5 flex-shrink-0 rounded-md bg-gradient-to-br from-sand-300 to-paper-dim" />
+                  <div>
+                    <p className="font-display text-[13px] font-semibold">{p.name}</p>
+                    <p className="font-mono text-[11.5px] text-ink-soft">{p.meta}</p>
+                  </div>
+                </div>
+              ))}
+
+              <button
+                onClick={() => setPublished((v) => !v)}
+                className="mt-3.5 flex w-full items-center justify-between rounded-lg bg-indigo-900 px-3.5 py-3 text-paper"
+              >
+                <span className="text-[12.5px] font-semibold">
+                  {published ? "Store is live" : "Store is unpublished"}
+                </span>
+                <motion.span
+                  className="relative h-[19px] w-[34px] rounded-full"
+                  style={{ backgroundColor: published ? accent : "#5B5346" }}
+                  animate={{ backgroundColor: published ? accent : "#5B5346" }}
+                  transition={COLOR_TRANSITION}
+                >
+                  <span
+                    className="absolute top-0.5 h-3.5 w-3.5 rounded-full bg-indigo-950 transition-all"
+                    style={{ left: published ? "17px" : "2px" }}
+                  />
+                </motion.span>
+              </button>
             </div>
           </motion.div>
 
+          {/* WhatsApp order card — arrives last, as if it just came in */}
           <motion.div
             initial={{ opacity: 0, y: 30, x: -10, rotate: -3 }}
             animate={{ opacity: 1, y: 0, x: 0, rotate: -3 }}
-            transition={{ duration: DURATION_LONG, ease: EASE, delay: 0.75 }}
-            className="absolute bottom-2 left-0 w-[235px] overflow-hidden rounded-xl border border-white/30 bg-paper shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)]"
+            transition={{ duration: DURATION_LONG, ease: EASE, delay: 0.85 }}
+            className="absolute bottom-3.5 left-0 w-[190px] rounded-xl bg-paper p-3.5 text-ink shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] md:w-[250px]"
           >
-            <Image
-              src="/feature/veloura-product.webp"
-              alt="Veloura & Co Evening Wind-Down Duo product detail page"
-              width={600}
-              height={600}
-              className="h-[145px] w-full object-cover object-center"
-            />
-            <div className="p-3 text-ink">
-              <p className="text-[11px] font-semibold">Evening Wind-Down Duo</p>
-              <div className="mt-1 flex items-center justify-between">
-                <span className="font-mono text-[11px] font-semibold">₦180,000</span>
-                <span className="rounded-md bg-[#ad6047] px-2.5 py-1.5 text-[10px] font-semibold text-white">Buy now</span>
-              </div>
-              <p className="mt-2 text-[10px] text-ink-soft">Cart · WhatsApp ordering</p>
+            <div className="mb-2.5 flex items-center gap-2">
+              {/* Kept as WhatsApp's own green, not the brand accent — this is
+                  a status dot ("new order came in"), not a brand element. */}
+              <motion.span
+                className="h-2 w-2 rounded-full bg-palm-600"
+                animate={{ opacity: [1, 0.3, 1] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut", delay: 1.6 }}
+              />
+              <span className="text-[11px] font-semibold text-ink-soft">
+                New order · WhatsApp
+              </span>
+            </div>
+            <div className="mb-2.5 rounded-lg bg-paper-dim p-2.5 text-[12px] leading-relaxed">
+              Hi! I&rsquo;d like the{" "}
+              <motion.span
+                animate={{ color: accent }}
+                transition={COLOR_TRANSITION}
+                className="font-mono font-medium"
+              >
+                Woven Raffia Tote
+              </motion.span>
+              , size — is it available for delivery to Yaba?
+            </div>
+            <div className="rounded-md bg-palm-600 py-2 text-center text-[12.5px] font-semibold text-white">
+              Reply on WhatsApp
             </div>
           </motion.div>
-
-          <div className="absolute bottom-2 right-0 flex max-w-[135px] flex-col gap-2 rounded-xl border border-white/15 bg-indigo-950/90 p-3 shadow-xl">
-            <span className="text-[10px] font-semibold text-paper/75">Brand accent preview</span>
-            <div className="flex gap-1.5">
-              {SWATCHES.map((s, i) => (
-                <button
-                  key={s.name}
-                  aria-label={`Use ${s.name} as brand accent`}
-                  onClick={() => setActiveSwatch(i)}
-                  className="h-5 w-5 rounded-full transition"
-                  style={{
-                    background: s.hex,
-                    boxShadow: i === activeSwatch ? "0 0 0 2px white" : "none",
-                  }}
-                />
-              ))}
-            </div>
-            <button
-              onClick={() => setPublished((v) => !v)}
-              className="rounded-md px-2 py-1.5 text-[10px] font-semibold text-white"
-              style={{ backgroundColor: published ? accent : "#5B5346" }}
-            >
-              {published ? "Store is live" : "Store unpublished"}
-            </button>
-          </div>
         </div>
       </div>
 
