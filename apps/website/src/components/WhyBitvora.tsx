@@ -8,39 +8,43 @@ import { fadeUp, slideInLeft, slideInRight, staggerContainer, viewport } from '.
 const PILLARS = [
   {
     icon: IconPalette,
-    image: '/feature/brand.webp',
+    image: '/feature/veloura-store.webp',
     tag: 'Real branding',
     title: 'Your store looks like your business, not a rented template.',
-    body: 'Most store builders in Nigeria give every merchant the same layout with a different logo pasted on top. We built Bitvora Stores the other way around: pick your accent color, your font pairing, your hero image, your homepage sections — and the platform disappears behind your brand. Customers see your business. They never see ours.',
+    body: 'Veloura & Co shows how a merchant can bring a distinct beauty brand online: its own logo, warm neutral palette, product photography, categories and brand story. Bitvora Stores gives merchants the tools to shape a storefront around their own identity.',
+    imageAlt: 'Veloura & Co branded skincare storefront homepage',
   },
   {
     icon: IconBrandWhatsapp,
-    image: '/feature/whatsapp.webp',
+    image: '/feature/veloura-product.webp',
     tag: 'Sell where you already sell',
-    title: 'WhatsApp isn\'t an afterthought — it\'s the default.',
-    body: 'Nigerian commerce runs on WhatsApp, and pretending otherwise is why so many "modern" storefronts feel disconnected from how sellers actually operate. Every product on Bitvora Stores has a built-in "Order via WhatsApp" button that auto-fills the product name, price, and quantity into a message — so customers can order the exact same way they already do, just faster.',
+    title: "WhatsApp isn't an afterthought — it's built into the shopping journey.",
+    body: 'The Veloura product page puts the buying options in context: product details, price, stock status, quantity, Buy now, Add to cart and an option to order via WhatsApp. Customers can choose the way they want to complete an order.',
+    imageAlt: 'Veloura & Co Evening Wind-Down Duo product page with WhatsApp ordering',
   },
   {
     icon: IconBolt,
-    image: '/feature/demo.webp',
-    tag: 'Built for real conditions',
-    title: 'Fast on a budget phone, on a slow connection, in real Lagos traffic.',
-    body: 'A lot of storefront builders are engineered for demo videos on fast wifi and flagship phones — not the reality of most Nigerian shoppers. We built Bitvora Stores on modern, statically-rendered web architecture specifically so pages load quickly even on mid-range Android devices and inconsistent mobile data. Speed isn\'t a nice-to-have here, it\'s survival.',
+    image: '/feature/veloura-store.webp',
+    tag: 'A real storefront, not a mockup',
+    title: 'See the actual shopping experience your customers get.',
+    body: 'The demo includes a branded homepage, collection tiles, product cards, category filters, product pricing and an About section. This is a live example of the customer-facing experience merchants can create with Bitvora Stores.',
+    imageAlt: 'Veloura & Co storefront showing collections and product cards',
   },
   {
     icon: IconShieldCheck,
-    image: '/feature/ai.svg',
-    tag: 'No games',
-    title: 'Straightforward pricing, real delivery pricing, no invented numbers.',
-    body: 'We won\'t show you fake trust badges, invented customer counts, or "4.9 star" ratings with no reviews behind them. What you see is what\'s real: transparent checkout with bank transfer and pay-on-delivery, delivery areas and fees you set yourself, wherever you sell, and a product that tells you honestly what it can and can\'t do yet.',
+    image: '/feature/veloura-product.webp',
+    tag: 'A clearer buying experience',
+    title: 'Product information and buying options customers can understand.',
+    body: 'The product page presents the product name, price, availability, description, size, quantity controls and purchase actions together. The result is a more complete product experience than a simple product photo and contact number.',
+    imageAlt: 'Veloura & Co product details, availability and purchase controls',
   },
 ]
 
 const COMPARISON = [
-  { us: 'Real brand customization, not templates', them: 'Generic templates everyone shares' },
-  { us: 'WhatsApp ordering built in from day one', them: 'Bolted-on integrations, if any' },
-  { us: 'Fast, static-rendered storefronts', them: 'Slow page loads on mobile' },
-  { us: 'Transparent, no hidden fees', them: 'Unclear settlement and fee structures' },
+  { us: 'Branding and storefront sections merchants can customize', them: 'Generic templates everyone shares' },
+  { us: 'WhatsApp ordering alongside cart and checkout actions', them: 'WhatsApp treated as a separate afterthought' },
+  { us: 'A real product catalogue with categories and filters', them: 'A basic list of products' },
+  { us: 'Clear product details, availability and purchase options', them: 'Incomplete product information' },
 ]
 
 export function WhyBitvora() {
@@ -54,26 +58,20 @@ export function WhyBitvora() {
           viewport={viewport}
           className="mx-auto mb-20 max-w-[680px] text-center"
         >
-          <motion.span
-            variants={fadeUp}
-            className="mb-3 block text-[12.5px] font-bold uppercase tracking-widest text-pepper-600"
-          >
+          <motion.span variants={fadeUp} className="mb-3 block text-[12.5px] font-bold uppercase tracking-widest text-pepper-600">
             Why Bitvora Stores
           </motion.span>
           <motion.h2 variants={fadeUp} className="mb-5 font-display text-3xl font-bold md:text-5xl leading-tight">
             We didn&apos;t build another generic store builder.
           </motion.h2>
           <motion.p variants={fadeUp} className="text-[17px] leading-relaxed text-ink-soft">
-            Most storefront platforms in Nigeria were adapted from Western templates, then patched to add Naira pricing and a WhatsApp button. We built Bitvora Stores from the ground up around how Nigerian merchants and customers actually behave — and that difference shows up in every decision below.
+            Take a look at a real Bitvora-powered store. Veloura &amp; Co brings its own identity, product catalogue and customer buying experience together in one storefront.
           </motion.p>
         </motion.div>
 
-        <div className="space-y-16 md:space-y-24 mb-24">
+        <div className="mb-24 space-y-16 md:space-y-24">
           {PILLARS.map((pillar, i) => {
             const reversed = i % 2 === 1
-            // Text and image slide in from opposite directions, but always
-            // toward the same landing point at the same duration/ease as
-            // everything else — the rhythm alternates, the timing doesn't.
             const textVariant = reversed ? slideInRight : slideInLeft
             const imageVariant = reversed ? slideInLeft : slideInRight
 
@@ -84,24 +82,25 @@ export function WhyBitvora() {
                 initial="hidden"
                 whileInView="show"
                 viewport={viewport}
-                className={`grid md:grid-cols-2 gap-10 items-center ${reversed ? 'md:[&>*:first-child]:order-2' : ''}`}
+                className={`grid items-center gap-10 md:grid-cols-2 ${reversed ? 'md:[&>*:first-child]:order-2' : ''}`}
               >
                 <motion.div variants={textVariant}>
                   <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-900 text-marigold-500">
                     <pillar.icon size={20} />
                   </div>
-                  <span className="mb-2 block text-[12px] font-bold uppercase tracking-widest text-pepper-600">
-                    {pillar.tag}
-                  </span>
-                  <h3 className="mb-4 font-display text-2xl md:text-3xl font-bold leading-tight">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-[15.5px] leading-relaxed text-ink-soft">
-                    {pillar.body}
-                  </p>
+                  <span className="mb-2 block text-[12px] font-bold uppercase tracking-widest text-pepper-600">{pillar.tag}</span>
+                  <h3 className="mb-4 font-display text-2xl font-bold leading-tight md:text-3xl">{pillar.title}</h3>
+                  <p className="text-[15.5px] leading-relaxed text-ink-soft">{pillar.body}</p>
                 </motion.div>
-                <motion.div variants={imageVariant} className="rounded-2xl flex items-center justify-center">
-                  <Image src={pillar.image} alt={pillar.tag} width={700} height={600} className="rounded-xl object-cover" />
+                <motion.div variants={imageVariant} className="overflow-hidden rounded-2xl border border-sand-300 bg-paper shadow-sm">
+                  <Image
+                    src={pillar.image}
+                    alt={pillar.imageAlt}
+                    width={1100}
+                    height={900}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="h-auto w-full object-cover"
+                  />
                 </motion.div>
               </motion.div>
             )
@@ -118,27 +117,19 @@ export function WhyBitvora() {
           <motion.h3 variants={fadeUp} className="mb-8 text-center font-display text-2xl font-bold md:text-3xl">
             Side by side, it&apos;s not close.
           </motion.h3>
-          <motion.div variants={fadeUp} className="rounded-2xl border border-sand-300 bg-paper overflow-hidden">
+          <motion.div variants={fadeUp} className="overflow-hidden rounded-2xl border border-sand-300 bg-paper">
             <div className="grid grid-cols-2 border-b border-sand-300">
-              <div className="p-4 text-center font-display font-semibold text-indigo-900 border-r border-sand-300">
-                Bitvora Stores
-              </div>
-              <div className="p-4 text-center font-display font-semibold text-ink-soft">
-                Typical store builders
-              </div>
+              <div className="border-r border-sand-300 p-4 text-center font-display font-semibold text-indigo-900">Bitvora Stores</div>
+              <div className="p-4 text-center font-display font-semibold text-ink-soft">Typical store builders</div>
             </div>
             {COMPARISON.map((row, i) => (
-              <motion.div
-                key={i}
-                variants={fadeUp}
-                className={`grid grid-cols-2 ${i !== COMPARISON.length - 1 ? 'border-b border-sand-300' : ''}`}
-              >
-                <div className="p-4 flex items-start gap-2 border-r border-sand-300">
-                  <IconCheck size={18} className="text-palm-600 shrink-0 mt-0.5" />
+              <motion.div key={i} variants={fadeUp} className={`grid grid-cols-2 ${i !== COMPARISON.length - 1 ? 'border-b border-sand-300' : ''}`}>
+                <div className="flex items-start gap-2 border-r border-sand-300 p-4">
+                  <IconCheck size={18} className="mt-0.5 shrink-0 text-palm-600" />
                   <span className="text-[14px] text-ink">{row.us}</span>
                 </div>
-                <div className="p-4 flex items-start gap-2">
-                  <IconX size={18} className="text-pepper-600 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2 p-4">
+                  <IconX size={18} className="mt-0.5 shrink-0 text-pepper-600" />
                   <span className="text-[14px] text-ink-soft">{row.them}</span>
                 </div>
               </motion.div>
